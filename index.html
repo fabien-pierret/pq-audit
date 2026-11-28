@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PQ-Audit — Formally Verified Post-Quantum &amp; Cryptanalysis Survival Scanner (Fabien Pierret)</title>
+  <meta name="description" content="Research showcase, camera-ready PDF, 35-theorem Lean 4.36.0 proof certificate, and live Top-100 RFC 10024 TLS 1.3 & BTC/ETH/SOL empirical benchmark by Fabien Pierret." />
+  <link rel="canonical" href="https://fabien-pierret.github.io/pq-audit/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "PQ-Audit: A Formally Verified Minimax Calculus and Live Multi-Protocol Scanner for Post-Quantum and Classical Cryptographic Exposure",
+        "author": {
+          "@type": "Person",
+          "name": "Fabien Pierret",
+          "identifier": "https://orcid.org/0009-0001-1223-2170",
+          "sameAs": ["https://github.com/fabien-pierret", "https://x.com/Jeff2k3y", "https://wallstreetdebug.com"]
+        },
+        "datePublished": "2026-11-27",
+        "url": "https://fabien-pierret.github.io/pq-audit/",
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://fabien-pierret.github.io/pq-audit/PQAudit_Preprint_Pierret_2026.pdf"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "pqaudit",
+        "codeRepository": "https://github.com/fabien-pierret/pq-audit",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": ["Lean 4", "Python", "TypeScript"]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:#090b10; color:#f1f5f9; line-height:1.6; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+    a { color:#60a5fa; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .tag { display:inline-block; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.4); color:#34d399; padding:4px 12px; border-radius:999px; font-size:0.82rem; font-weight:700; }
+    h1 { font-size:2.1rem; line-height:1.18; margin:14px 0 10px; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 30px; }
+    .btn { padding:11px 18px; border-radius:10px; font-weight:750; font-size:0.92rem; }
+    .btn-g { background:#10b981; color:#04130d; }
+    .btn-b { background:#1e293b; border:1px solid #334155; color:#f8fafc; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:22px 0; }
+    .card { background:#111520; border:1px solid #252d42; border-radius:14px; padding:16px; }
+    .card h3 { margin:0 0 6px; font-size:1.45rem; color:#34d399; }
+    .fig { margin:24px 0; background:#111520; border:1px solid #252d42; border-radius:14px; padding:14px; }
+    .fig img { width:100%; height:auto; border-radius:8px; background:#fff; }
+    .fig figcaption { font-size:0.86rem; color:#94a3b8; margin-top:8px; }
+    code { background:#171c2b; padding:2px 6px; border-radius:5px; color:#6ee7b7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="tag">Lean 4.36.0 (35/35 Theorems, 0 sorry) · Live 100-Domain RFC 10024 Benchmark</span>
+    <h1>PQ-Audit: A Formally Verified Minimax Calculus and Live Multi-Protocol Scanner for Post-Quantum &amp; Classical Cryptographic Exposure</h1>
+    <p style="color:#94a3b8;">
+      <strong>Fabien Pierret</strong> · Independent Researcher ·
+      <a href="https://orcid.org/0009-0001-1223-2170">ORCID 0009-0001-1223-2170</a> ·
+      27 November 2026
+    </p>
+    <div class="btns">
+      <a class="btn btn-g" href="https://pq.wallstreetdebug.com">Launch Live Scanner (pq.wallstreetdebug.com) →</a>
+      <a class="btn btn-b" href="./PQAudit_Preprint_Pierret_2026.pdf">Download Camera-Ready PDF</a>
+      <a class="btn btn-b" href="https://github.com/fabien-pierret/pq-audit">GitHub Repository (MIT)</a>
+      <a class="btn btn-b" href="./llms.txt">AEO / llms.txt</a>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>35 / 35</h3><div>Standalone Lean 4.36.0 theorems (<code>0 sorry</code>, <code>-DwarningAsError=true</code>, dual-agent audited)</div></div>
+      <div class="card"><h3>71.0%</h3><div>Live Top-100 global domains negotiating RFC 10024 <code>X25519MLKEM768</code> (Finance 50%, Gov 45%)</div></div>
+      <div class="card"><h3>405,600+ BTC</h3><div>Live-audited in reused cold wallets + live EIP-7702 detection (<code>0xef0100</code>) on <code>vitalik.eth</code></div></div>
+      <div class="card"><h3>100% → 0%</h3><div>Single-breach silent miss rate: naive L1/L2/L3 dashboards vs PQ-Audit Minimax L∞</div></div>
+    </div>
+
+    <h2>Reproducible Figures (300 DPI)</h2>
+    <figure class="fig"><img src="./figures/fig1_top100_domains_rfc10024_adoption.png" alt="Top 100 Domains RFC 10024 Adoption" /><figcaption>Figure 1: Live OpenSSL 4.1.0 audit of 100 global &amp; SME domains on 27 Nov 2026.</figcaption></figure>
+    <figure class="fig"><img src="./figures/fig2_historical_wallets_onchain_audit.png" alt="Historical BTC ETH SOL Wallets Audit" /><figcaption>Figure 2: Live read-only on-chain audit of 15 iconic public BTC, ETH, and SOL wallets.</figcaption></figure>
+    <figure class="fig"><img src="./figures/fig3_minimax_vs_lp_dilution_blindness.png" alt="Minimax vs Lp Dilution Blindness" /><figcaption>Figure 3: Theorem 2F verification — weighted-average dashboards conceal 100% of single-surface Grade-F breaches.</figcaption></figure>
+    <figure class="fig"><img src="./figures/fig4_mosca_hndl_and_hybrid_combiner.png" alt="Mosca HNDL and Frechet Hybrid Combiner" /><figcaption>Figure 4: Mosca HNDL urgency surface (NIST 2030/2035) and assumption-free Fréchet hybrid KEM bounds.</figcaption></figure>
+    <figure class="fig"><img src="./figures/fig5_utxo_migration_and_mempool_window.png" alt="UTXO Migration and Mempool Window" /><figcaption>Figure 5: Full-wallet UTXO migration verification (P2WPKH / BIP-360 P2MR vs Taproot P2TR trap &amp; self-change leakage).</figcaption></figure>
+    <figure class="fig"><img src="./figures/fig6_pqaudit_verification_frontier.png" alt="PQ-Audit Assurance Frontier" /><figcaption>Figure 6: Eight-invariant cryptographic assurance frontier comparing PQ-Audit against existing scanners.</figcaption></figure>
+
+    <p style="margin-top:32px; color:#94a3b8; font-size:0.86rem;">
+      Part of the <a href="https://wallstreetdebug.com">WallStreetDebug Research Ecosystem</a>:
+      <a href="https://audit.wallstreetdebug.com">Q-DSR/SIPS</a> ·
+      <a href="https://evolve.wallstreetdebug.com">EvolveGuard</a> ·
+      <a href="https://proof.wallstreetdebug.com">Proof-CI</a> ·
+      <a href="https://pq.wallstreetdebug.com">PQ-Audit</a>
+    </p>
+  </div>
+</body>
+</html>
