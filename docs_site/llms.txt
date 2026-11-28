@@ -1,0 +1,57 @@
+# PQ-Audit — Post-Quantum & Cryptanalysis Survival Scanner
+# Canonical Edge App: https://pq.wallstreetdebug.com
+# Open-Source Repository (MIT): https://github.com/fabien-pierret/pq-audit
+# Research Showcase (GitHub Pages): https://fabien-pierret.github.io/pq-audit/
+# Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170, X: @Jeff2k3y)
+# Last Verified: 2026-11-27
+
+## What PQ-Audit Does (Zero Quantum Woo, 100% Real Cryptography)
+PQ-Audit is a 100% read-only cryptographic survival scanner for retail crypto holders and SMEs.
+Paste any public Bitcoin, Ethereum, or Solana address OR any HTTPS website URL (NEVER private keys
+or seed phrases) to get a calibrated A-to-F survival grade in under 5 seconds, a plain-English
+migration plan, a shareable X survival card, and a downloadable SME Post-Quantum Compliance PDF.
+
+## Strict 3-Layer Verification Architecture
+1. Layer 1 — Formal Proof Certificate (Lean 4.36.0, standalone, 0 external deps):
+   - File: lean/PQAuditCore.lean (SHA-256: ece453e90a305b33db9c4f185a977573fb4667026d2542ba55bf9033cdbb5c9f)
+   - 35/35 public theorems machine-checked with -DwarningAsError=true, 0 sorry, standard kernel
+     axioms only (propext, Classical.choice, Quot.sound; Theorems 1C-1D ECDSA use 0 axioms).
+   - Audited independently by two referee agents (Statement Auditor + Math Fidelity Referee).
+   - Core theorems:
+     * Theorem 1A-1F: Typed key-scheme spend monotonicity, irreversible classical reuse lock-in,
+       field-general (CommField F) ECDSA duplicate-r recovery across BOTH s1-s2 and BIP-62/EIP-2
+       low-S s1+s2 branches, and timestamped Mosca HNDL irreversibility.
+     * Theorem 2A-2I: Dimension-free IFF uniqueness of minimax L_inf, simplex pigeonhole lemma &
+       universal finite-L_p dilution blindness (K >= 2, p >= 1, 0 <= tau < 1), exact grade commutation,
+       and conservative floor score S = floor(100 * (1 - R)) boundary equivalence.
+     * Theorem 3A-3H: Full-wallet UTXO migration (W_post = unswept ++ outputs), self-change & partial
+       sweep failure, P2TR vs P2WPKH/BIP-360 P2MR separation, rho_exp separation, authority minimax
+       inheritance (Solana ATAs/PDAs & Ethereum contracts/EIP-7702), and read-only non-interference.
+     * Theorem 4A-4E: Assumption-free Frechet hybrid KEM combiner bound (p_11 <= min(p_c, p_q)) with
+       additive combiner overhead epsilon_comb, edge-to-origin TLS minimax veto, and suite hardening.
+     * Theorem 5A-5B: Exhaustive [0,1] calibration of all 18 canonical constants & inter-level ordering.
+2. Layer 2 — Analytical Cryptographic & HNDL Calculus:
+   - NIST FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), FIPS 205 (SLH-DSA), NIST IR 8547 (2030/2035),
+     IETF RFC 10024 (X25519MLKEM768 IANA 0x11EC), Bitcoin BIP-341 (P2TR) & BIP-360 (P2MR bc1z),
+     Ethereum EIP-7702 (0xef0100 delegated EOAs), and RFC 8032 Ed25519 curve decompression.
+3. Layer 3 — Reproducible Live Empirical Benchmark (27 Nov 2026, OpenSSL 4.1.0, 7.91s):
+   - Top-100 Global & SME Domains (100/100 reachable): 71.0% (71/100) negotiate RFC 10024
+     X25519MLKEM768 (Crypto/Web3 95%, Cloud/Big Tech 85%, Dev/SaaS 80%, Finance/Banking 50%,
+     Gov/Academia 45%; 1 Grade-F non-PFS RSA TLS 1.2 finding on stanford.edu).
+   - 15 Iconic Public Wallets: 405,600+ BTC in reused Binance/Bitfinex cold wallets (Grade D),
+     funded unspent Taproot bc1p (Grade D) vs unspent SegWit bc1q (Grade B), and live EIP-7702
+     delegated EOA detection (0xef0100) on vitalik.eth (Grade D, avoiding false Grade A).
+   - 1,000 simulated K=10 enterprise stacks (tau=0.55): L1/L2/L3 dashboards miss 100.0% of
+     single-endpoint Grade-F breaches; PQ-Audit Minimax L_inf blocks 100.0% (0.0% bypass).
+
+## Public Read-Only REST API (https://pq.wallstreetdebug.com)
+- GET  /api/health        -> Service metadata, Lean 4.36.0 certificate & benchmark summary
+- POST /api/scan          -> Body: {"target": "<public BTC/ETH/SOL address or HTTPS domain>"}
+- POST /api/portfolio     -> Body: {"targets": ["..."], "tau": 0.55} -> Minimax vs L1/L2 audit
+
+## WallStreetDebug Research Ecosystem
+- Hub: https://wallstreetdebug.com
+- Heavy-Tail Q-DSR & SIPS Auditor: https://audit.wallstreetdebug.com (CERN DOIs 24591062/24591340/24591378/24591422)
+- EvolveGuard Numerai & LLM Evolution Auditor: https://evolve.wallstreetdebug.com (CERN DOI 24608677, HAL hal-05886204v1)
+- Proof-CI Lean 4 AI Safety Gate: https://proof.wallstreetdebug.com (CERN DOI 24614087, HAL hal-05886244v1)
+- PQ-Audit Post-Quantum Survival Scanner: https://pq.wallstreetdebug.com

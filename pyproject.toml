@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqaudit"
+version = "0.1.0"
+description = "PQ-Audit: Formally Verified Minimax Post-Quantum & Cryptanalysis Survival Scanner for Bitcoin, Ethereum, Solana & TLS 1.3 (RFC 10024 ML-KEM)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Fabien Pierret", email = "fabien@wallstreetdebug.com"}
+]
+keywords = [
+  "post-quantum-cryptography",
+  "ml-kem",
+  "fips-203",
+  "rfc-10024",
+  "tls-1.3",
+  "bitcoin",
+  "bip-360",
+  "ethereum",
+  "solana",
+  "lean4",
+  "cryptographic-audit",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "matplotlib>=3.8", "pillow>=10.0"]
+
+[project.scripts]
+pqaudit = "pqaudit.cli:main"
+
+[project.urls]
+Homepage = "https://pq.wallstreetdebug.com"
+Repository = "https://github.com/fabien-pierret/pq-audit"
+Documentation = "https://fabien-pierret.github.io/pq-audit/"
+
+[tool.setuptools.packages.find]
+include = ["pqaudit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

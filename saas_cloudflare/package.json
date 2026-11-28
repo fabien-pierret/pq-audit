@@ -1,0 +1,19 @@
+{
+  "name": "pqaudit-edge-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PQ-Audit Edge Scanner & SME Compliance App (pq.wallstreetdebug.com) — Read-only Post-Quantum & Cryptanalysis Survival Scanner for BTC/ETH/SOL & TLS 1.3 RFC 10024.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run_tests.mjs",
+    "dev": "npm run build && npx wrangler dev",
+    "deploy:dry": "npm run build && npx wrangler deploy --dry-run",
+    "deploy": "npm run build && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use PQ-Audit, its Lean 4 formal proofs, or the Top-100 RFC 10024 benchmark dataset, please cite it as below."
+title: "PQ-Audit: A Formally Verified Minimax Calculus and Live Multi-Protocol Scanner for Post-Quantum and Classical Cryptographic Exposure"
+type: software
+version: "0.1.0"
+date-released: "2026-11-27"
+license: MIT
+repository-code: "https://github.com/fabien-pierret/pq-audit"
+url: "https://pq.wallstreetdebug.com"
+authors:
+  - family-names: "Pierret"
+    given-names: "Fabien"
+    orcid: "https://orcid.org/0009-0001-1223-2170"
+keywords:
+  - post-quantum cryptography
+  - ML-KEM
+  - FIPS 203
+  - RFC 10024
+  - TLS 1.3
+  - Bitcoin BIP-360
+  - Ethereum EIP-7702
+  - Ed25519
+  - Lean 4
+  - minimax auditing

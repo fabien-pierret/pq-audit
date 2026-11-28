@@ -1,0 +1,72 @@
+"""PQ-Audit: Formally Verified Minimax Post-Quantum & Cryptanalysis Survival Scanner."""
+
+from .bitcoin import audit_bitcoin_address, score_bitcoin_observation
+from .core import (
+    EXPOSURE_LABELS,
+    GRADE_RANK,
+    RISK_CONSTANTS,
+    RISK_CONSTANTS_FRAC,
+    ECDSASignatureSample,
+    PrivateKeyRejectedError,
+    SurfaceAuditResult,
+    aggregate_portfolio_minimax,
+    assert_not_secret_material,
+    audit_ecdsa_r_collisions,
+    b58decode,
+    classify_btc_script_type,
+    compute_receipt_sha256,
+    detect_target_type,
+    ed25519_is_on_curve,
+    evaluate_mosca_hndl,
+    risk_grade,
+    survival_score,
+    verify_utxo_migration,
+)
+from .evm_solana import (
+    audit_ethereum_address,
+    audit_solana_address,
+    score_ethereum_observation,
+    score_solana_observation,
+)
+from .tls_scanner import (
+    RFC10024_HYBRID_GROUPS,
+    audit_tls_domain,
+    build_tls13_client_hello,
+    parse_tls_server_hello,
+    score_tls_observation,
+)
+
+__version__ = "0.1.0"
+__all__ = [
+    "__version__",
+    "RISK_CONSTANTS",
+    "RISK_CONSTANTS_FRAC",
+    "EXPOSURE_LABELS",
+    "GRADE_RANK",
+    "RFC10024_HYBRID_GROUPS",
+    "ECDSASignatureSample",
+    "PrivateKeyRejectedError",
+    "SurfaceAuditResult",
+    "assert_not_secret_material",
+    "detect_target_type",
+    "classify_btc_script_type",
+    "risk_grade",
+    "survival_score",
+    "b58decode",
+    "ed25519_is_on_curve",
+    "audit_ecdsa_r_collisions",
+    "aggregate_portfolio_minimax",
+    "verify_utxo_migration",
+    "evaluate_mosca_hndl",
+    "compute_receipt_sha256",
+    "audit_bitcoin_address",
+    "score_bitcoin_observation",
+    "audit_ethereum_address",
+    "score_ethereum_observation",
+    "audit_solana_address",
+    "score_solana_observation",
+    "audit_tls_domain",
+    "score_tls_observation",
+    "build_tls13_client_hello",
+    "parse_tls_server_hello",
+]

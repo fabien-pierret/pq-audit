@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\emergencystretch=3em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!70!black,
+  pdftitle={PQ-Audit: A Formally Verified Minimax Calculus and Live Multi-Protocol Scanner for Post-Quantum and Classical Cryptographic Exposure},
+  pdfauthor={Fabien Pierret}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+\title{\textbf{PQ-Audit: A Formally Verified Minimax Calculus and Live Multi-Protocol Scanner for Post-Quantum and Classical Cryptographic Exposure}}
+\author{Fabien Pierret\\
+\small Independent Researcher $\cdot$ WallStreetDebug Research\\
+\small ORCID: \href{https://orcid.org/0009-0001-1223-2170}{0009-0001-1223-2170} $\cdot$ Live Edge Scanner: \url{https://pq.wallstreetdebug.com}\\
+\small Open-Source Code \& Lean 4 Proofs (MIT): \url{https://github.com/fabien-pierret/pq-audit}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In late 2026, the combination of finalized NIST post-quantum standards (FIPS~203/204/205 and NIST~IR~8547), IETF~RFC~10024 hybrid TLS~1.3 key exchange (\texttt{X25519MLKEM768}), Bitcoin draft BIP-360 (\texttt{P2MR}), and viral public discussion of AI-assisted cryptanalysis created intense demand among retail crypto holders and enterprises for clear, non-sensational cryptographic survival audits. Existing dashboards suffer from three structural flaws: (i)~weighted-average ($L_p$) compliance scores mathematically conceal single-endpoint or single-UTXO compromises; (ii)~on-chain scanners routinely misclassify unspent Taproot (\texttt{P2TR}), Ethereum EIP-7702 delegated EOAs (\texttt{0xef0100}), and Solana SPL Associated Token Accounts; and (iii)~unverified migration advice omits self-change leakage and partial-sweep traps. We introduce \textbf{PQ-Audit}, a three-layer framework uniting: (1)~a standalone, zero-dependency \textbf{Lean~4.36.0} formalization (\texttt{PQAuditCore.lean}, \textbf{35/35} public theorems, \textbf{0~\texttt{sorry}}, \texttt{-DwarningAsError=true}, standard kernel axioms only, audited by two independent referees) proving irreversible public-key reuse monotonicity, field-general classical ECDSA nonce-reuse recovery across both standard ($s_1-s_2$) and BIP-62/EIP-2 low-$S$ ($s_1+s_2$) branches, dimension-free IFF uniqueness of minimax $L_\infty$ scoring alongside universal simplex-$L_p$ dilution blindness, full-wallet zero-leakage UTXO migration and authority inheritance invariants, and assumption-free Fr\'echet hybrid KEM combiner bounds; (2)~the MIT-licensed Python scanner \texttt{pqaudit} and edge web application \texttt{pq.wallstreetdebug.com} (100\% read-only with fail-closed private-key/seed rejection); and (3)~a reproducible live empirical benchmark conducted on November~27, 2026 across \textbf{100 global/SME HTTPS domains} (OpenSSL~4.1.0) and \textbf{15 iconic public Bitcoin, Ethereum, and Solana wallets}. Empirically, \textbf{71.0\%} ($71/100$) of audited domains already negotiate RFC~10024 \texttt{X25519MLKEM768} (Crypto/Web3 \textbf{95.0\%}, Cloud/Big Tech \textbf{85.0\%}, Dev/SaaS \textbf{80.0\%}), whereas \textbf{Finance \& Banking lags at 50.0\%} and \textbf{Government \& Academia at 45.0\%}---including a live Grade-F non-PFS RSA TLS~1.2 finding (\texttt{stanford.edu}). On-chain, we observe over \textbf{405,600~BTC} sitting in reused exchange cold wallets, confirm funded unspent Taproot (\texttt{bc1p}) key-path exposure versus hash-shielded \texttt{bc1q}, and catch \texttt{vitalik.eth} live as an \textbf{EIP-7702 delegated EOA} (\texttt{0xef0100}) rather than a keyless smart contract.
+\end{abstract}
+
+\section{Introduction: Rigorous Cryptographic Triage Without Quantum Hype}
+Public anxiety surrounding post-quantum cryptography (PQC) and AI-accelerated cryptanalysis peaked in November~2026 following high-profile commentary by Scott Aaronson~\cite{aaronson2026cryptanalysis} clarifying that while theoretical AI-assisted mathematical advances warrant attention, \emph{no verified practical break of RSA-2048, \texttt{secp256k1}, or \texttt{Ed25519} exists today}. Likewise, public quantum cryptanalysis milestones remain at toy key sizes (e.g., breaking a 15-bit elliptic curve key in April~2026). Fear-driven messaging harms users by inducing rushed key migrations and fraudulent ``quantum-safe wallet'' scams.
+
+Yet dismissing post-quantum hygiene altogether is equally flawed. Three concrete, deterministic, and currently measurable cryptographic risks exist \emph{today}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Immediate classical compromises (Level~4, Grade~F):} ECDSA duplicate-$r$ nonce reuse on Bitcoin/Ethereum~\cite{brengel2018identifying}, expired/weak X.509 certificates, TLS~1.0/1.1, and non-PFS RSA TLS~1.2 key transport---requiring \emph{zero} quantum hardware.
+  \item \textbf{Active Harvest-Now-Decrypt-Later (HNDL) confidentiality exposure (Level~3, Grade~D):} Classical-only TLS~1.2/1.3 endpoints lacking IETF~RFC~10024 hybrid ML-KEM (\texttt{X25519MLKEM768}, IANA \texttt{0x11EC})~\cite{rfc10024,nist2024fips203} expose recorded sessions whose secrecy lifetime $X$ plus migration time $Y$ exceeds the NIST~IR~8547 2030/2035 horizon~\cite{mosca2018cybersecurity,nist2026ir8547}.
+  \item \textbf{Permanent on-chain static public-key exposure (Level~3, Grade~D):} Bitcoin \texttt{P2PK} outputs, reused \texttt{P2PKH}, \texttt{P2SH}, \texttt{P2WPKH}, and \texttt{P2WSH} addresses, unspent Taproot \texttt{P2TR} outputs~\cite{bip341} (whose locking script directly exposes tweaked curve point $Q = P + H_{\mathrm{TapTweak}}(P\|m)G$), active Ethereum EOAs ($\mathrm{nonce}\ge 1$) and EIP-7702 delegated EOAs (\texttt{0xef0100})~\cite{eip7702}, and on-curve Solana \texttt{Ed25519} wallets~\cite{rfc8032} (whose address \emph{is} the raw public key).
+\end{enumerate}
+
+We enforce strict \textbf{3-layer epistemic demarcation}: \textbf{Layer~1} (standalone Lean~4.36.0 machine-checked deterministic invariants in \texttt{lean/PQAuditCore.lean}), \textbf{Layer~2} (analytical cryptographic, HNDL, and mempool models), and \textbf{Layer~3} (reproducible live empirical probes of 100 global/SME domains and 15 public wallets).
+
+\section{Formal Model and Machine-Checked Theorems (Lean~4.36.0)}
+All deterministic theorems below are verified in \texttt{lean/PQAuditCore.lean} (\textbf{35/35} public declarations, \textbf{0~\texttt{sorry}}, zero Mathlib dependency, compiled with \texttt{-DwarningAsError=true}, SHA-256 \texttt{ece453e90a305b33...}) using standard Lean kernel axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), audited by two independent referee agents (\texttt{lean/AUDIT\_REPORT\_2\_AGENTS.md}).
+
+\subsection{Exposure Lattice, Typed Monotonicity, and Field-General ECDSA Recovery}
+Every cryptographic surface maps to an ordered five-level lattice $\mathcal{L} = \{0 < 1 < 2 < 3 < 4\}$: \texttt{pqShielded}~(0), \texttt{hashCommitted}~(1), \texttt{mempoolShort}~(2), \texttt{longExposedStatic}~(3), and \texttt{classicalCompromise}~(4). Spend transitions are typed by \texttt{KeyScheme} in $\{\texttt{classicalEC},\allowbreak \texttt{postQuantum},\allowbreak \texttt{keyless}\}$, and structural key exposure is kept strictly orthogonal to active at-risk balance.
+
+\begin{theorem}[Typed Monotonicity \& Field-General ECDSA Recovery --- Lean~1A--1F]
+\label{thm:1}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Typed Spend Monotonicity (1A--1B):} Under \texttt{classicalEC}, any outgoing spend locks structural exposure to $\ge 3$ irreversibly---no finite sequence of subsequent incoming deposits can restore level~$1$ or~$0$---and any \texttt{nonceReuse} event absorbs to level~$4$. Under \texttt{postQuantum} signatures (\texttt{ML-DSA}/\texttt{SLH-DSA}), spending preserves \texttt{pqShielded}~(0).
+  \item \textbf{Field-General ECDSA Recovery with Low-$S$ Branch (1C--1D, 0 kernel axioms):} Over \emph{any} commutative field $(\mathbb{F}, K)$ (covering prime field $\mathbb{F}_n$ of \texttt{secp256k1} and $\mathbb{Q}$), given $r \neq 0$, distinct digests $z_1 \neq z_2$, and either same-sign equations $s_1 k = z_1 + rd,\; s_2 k = z_2 + rd$ or BIP-62/EIP-2 low-$S$ opposite-sign equations $s_1 k = z_1 + rd,\; (-s_2)k = z_2 + rd$, the algebraic relations \emph{derive} $k \neq 0$ and $s_1 \mp s_2 \neq 0$ (even when $s_1 = s_2$ under low-$S$!) and uniquely recover $k = (z_1 - z_2)/(s_1 \mp s_2)$ and $d = (s_1 k - z_1)/r$.
+  \item \textbf{Timestamped Mosca HNDL Irreversibility (1E--1F):} Classical sessions captured at $t_{\mathrm{cap}} < t_{\mathrm{upg}}$ remain retroactively compromised whenever $T_{\mathrm{crqc}} < t_{\mathrm{cap}} + X$, whereas post-upgrade RFC~10024 sessions face $Y=0$ and post-quantum horizon $T_{\mathrm{pq}}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Dimension-Free Minimax IFF Uniqueness and Universal Simplex-$L_p$ Blindness}
+Enterprise PQC readiness dashboards commonly aggregate endpoint compliance using weighted averages ($L_1$) or RMS norms ($L_2$). Extending the minimax framework of~\cite{pierret2026proofci} to arbitrary multi-asset cryptographic portfolios $r \in [0,1]^K$ ($K \ge 1$):
+
+\begin{theorem}[Minimax IFF, Simplex-$L_p$ Blindness \& Floor Score --- Lean~2A--2I]
+\label{thm:2}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Global IFF Uniqueness (2D):} A normalized aggregator $S : [0,1]^K \to [0,1]$ satisfies both \emph{Single-Surface Non-Compensation} ($\exists i, r_i > \tau \Rightarrow S(r) > \tau$) and \emph{Zero False-Alarm Calibration} ($\forall i, r_i \le \tau \Rightarrow S(r) \le \tau$) for all $\tau \in [0,1]$ \textbf{if and only if} $S(r) = \|r\|_\infty = \max_{1 \le i \le K} r_i$.
+  \item \textbf{Simplex Pigeonhole \& Universal $L_p$ Dilution Blindness (2E--2F):} Every simplex weight vector $w \in \Delta^{K-1}$ satisfies $w_j \le 1/K$ for some coordinate $j$. Hence for every $K \ge 2$, every integer power $p \ge 1$, every simplex weight vector $w$, and every threshold $0 \le \tau < 1$ with $1/K \le \tau^p$, there exists a 100\% single-surface breach $e_j \in [0,1]^K$ silently passed by $L_p$ ($\sum_i w_i (e_j)_i^p \le \tau^p$) yet strictly vetoed by $\|e_j\|_\infty = 1 > \tau$.
+  \item \textbf{Exact Grade Commutation \& Conservative Floor Score (2G--2I):} Mapping risk thresholds $(0.15, 0.35, 0.55, 0.75)$ to survival grades $\{A,B,C,D,F\}$ commutes identically with $\max_i$, and the conservative integer score $S = \lfloor 100(1-R) \rfloor$ satisfies exact equivalences ($R \le 0.15 \Leftrightarrow S \ge 85$, etc.), eliminating rounding contradictions (e.g., $R = 0.154 \Rightarrow S = 84$, Grade~B).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Full-Wallet UTXO Migration, $\rho_{\mathrm{exp}}$ Separation, and Authority Inheritance}
+\begin{theorem}[Full-Wallet Sweep, $\rho_{\mathrm{exp}}$ Separation \& Authority Inheritance --- Lean~3A--3H]
+\label{thm:3}
+Modeling a complete post-migration wallet $W_{\mathrm{post}} = W_{\mathrm{unswept}} \mathbin{+\!+} U_{\mathrm{out}}$ with value conservation $\sum U_{\mathrm{out}} + \mathrm{fee} = \sum U_{\mathrm{in}}$ and $\sum U_{\mathrm{out}} > 0$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Self-Change \& Partial-Sweep Failure (3B):} Returning active change to any spent source address \emph{or} leaving any exposed UTXO unswept locks $\max_{u \in W_{\mathrm{post}}} E(u) \ge 3$.
+  \item \textbf{Clean Full-Sweep Reduction \& Taproot Separation (3C--3D):} Sweeping 100\% of exposed inputs into disjoint fresh hash-committed outputs drops stationary exposure strictly to $\le 1$ under \texttt{P2WPKH} (\texttt{bc1q}) or BIP-360 \texttt{P2MR} (\texttt{bc1z})~\cite{bip360}, whereas sweeping into unspent \texttt{P2TR} (\texttt{bc1p}) leaves stationary exposure at~$3$.
+  \item \textbf{Auxiliary Value Ratio $\rho_{\mathrm{exp}}$ Separation (3F):} While $\rho_{\mathrm{exp}} = V_{\mathrm{exposed}}/V_{\mathrm{total}} \in [0,1]$ vanishes iff no active UTXO has rank $\ge 3$, for every $\varepsilon > 0$ there exists a wallet with $\rho_{\mathrm{exp}} < \varepsilon$ and an active Level~4 classical compromise.
+  \item \textbf{Authority Minimax Inheritance (3G):} For keyless surfaces (Solana off-curve PDAs/ATAs and Ethereum smart contracts), effective exposure $\max(E_{\mathrm{direct}}, \max_{a \in \mathrm{Auth}} E(a))$ equals $0$ iff every controlling authority has exposure $0$; any SPL ATA controlled by an on-curve \texttt{Ed25519} EOA inherits exposure $\ge 3$ (Grade~D).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Assumption-Free Fr\'echet Hybrid KEM Combiner and TLS Path Veto}
+\begin{theorem}[Fr\'echet Hybrid Combiner \& Edge-to-Origin TLS Veto --- Lean~4A--5B]
+\label{thm:4}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Assumption-Free Fr\'echet Bound (4A--4B):} Without assuming independence between classical and PQ breaks, any joint distribution $(p_{00}, p_{01}, p_{10}, p_{11})$ with combiner overhead $\varepsilon_{\mathrm{comb}} \ge 0$ satisfies $\max(0, p_c + p_q - 1) \le p_{11} \le \min(p_c, p_q)$ and $p_{11} + \varepsilon_{\mathrm{comb}} \le \min(p_c, p_q) + \varepsilon_{\mathrm{comb}}$. Under correlated failures (e.g., compromised shared CSPRNG), $p_{11} = \min(p_c, p_q)$ is attained with no strict gain; multiplicative reduction $\varepsilon_c \varepsilon_q < \min(\varepsilon_c, \varepsilon_q)$ requires independent break events and an ideal combiner.
+  \item \textbf{Edge-to-Origin TLS Gap Veto (4C):} Even when a CDN edge negotiates RFC~10024 \texttt{X25519MLKEM768} ($r_{\mathrm{edge}} \le 0.15$, Grade~A), a classical-only origin hop ($r_{\mathrm{origin}} > 0.55$, Grade~D/F) forces end-to-end path risk $\max(r_{\mathrm{edge}}, r_{\mathrm{origin}}) = r_{\mathrm{origin}}$ and a mandatory $\ge 3$-tier grade drop.
+  \item \textbf{Exhaustive Calibration (5A--5B):} All 18 canonical surface risk constants lie in $[0,1]$, map to their exact target grades, and satisfy strict inter-level lattice separation ($E=0 < E=1 < E=2 < E=3 < E=4$).
+\end{enumerate}
+\end{theorem}
+
+\section{Live Empirical Benchmark (27 November 2026)}
+Using the MIT-licensed \texttt{pqaudit} scanner on an Apple Mac Studio M4~Max (benchmark script \path{sim/run_all_benchmarks.py}, runtime \textbf{7.91~s}, JSON SHA-256 \path{d0bab98a156b5e13}), we conducted two live real-world measurements plus two controlled algorithmic verifications.
+
+\subsection{Top-100 Global and SME HTTPS Domains (OpenSSL~4.1.0 Live Probes)}
+We probed 100 major domains equally stratified across five sectors ($n=20$ each) offering RFC~10024 hybrid groups \texttt{X25519MLKEM768}, \texttt{SecP256r1MLKEM768}, \texttt{SecP384r1MLKEM1024}, \texttt{X25519}, \texttt{P-256}, and \texttt{P-384}. All \textbf{100/100} endpoints completed live TLS handshakes (Table~\ref{tab:tls100}, Figure~\ref{fig:1}).
+
+\begin{table}[h]
+\centering
+\caption{Live RFC~10024 Hybrid \texttt{X25519MLKEM768} Adoption Across 100 Global \& SME Domains (27 Nov 2026).}
+\label{tab:tls100}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Sector} & \textbf{Audited} & \textbf{TLS 1.3} & \textbf{RFC 10024} & \textbf{HSTS} & \textbf{PQ Share} \\
+\midrule
+Crypto \& Web3         & 20 & 20 & 19 & 13 & \textbf{95.0\%} \\
+Cloud \& Big Tech      & 20 & 19 & 17 & 17 & \textbf{85.0\%} \\
+Dev, SaaS \& Retail    & 20 & 20 & 16 & 19 & \textbf{80.0\%} \\
+Finance \& Banking     & 20 & 16 & 10 & 16 & \textbf{50.0\%} \\
+Gov \& Academia        & 20 & 16 &  9 & 15 & \textbf{45.0\%} \\
+\midrule
+\textbf{Total (5 Sectors)} & \textbf{100} & \textbf{91} & \textbf{71} & \textbf{80} & \textbf{71.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Overall, \textbf{71.0\%} ($71/100$) negotiated \texttt{TLSv1.3 / X25519MLKEM768} (Grade~A), closely corroborating macro browser telemetry while uncovering a stark sectoral chasm: \textbf{95.0\%} of Crypto/Web3 frontends (largely Cloudflare-fronted; self-hosted \texttt{mempool.space} remains classical TLS~1.3) and \textbf{85.0\%} of Cloud/Big Tech are HNDL-shielded at the edge, whereas \textbf{50.0\% of major Finance \& Banking domains} (including \texttt{stripe.com}, \texttt{jpmorgan.com}, \texttt{chase.com}, \texttt{mastercard.com}, \texttt{morganstanley.com}, \texttt{citigroup.com}, \texttt{ubs.com}, \texttt{blackrock.com}, \texttt{fidelity.com}, and \texttt{schwab.com}) and \textbf{55.0\% of Government \& Academia domains} (\texttt{nasa.gov}, \texttt{nih.gov}, \texttt{irs.gov}, \texttt{europa.eu}, \texttt{service-public.fr}, \texttt{hal.science}, \texttt{mit.edu}, \texttt{harvard.edu}, \texttt{ethz.ch}, \texttt{wikipedia.org}) still negotiate classical-only TLS~1.3 (\texttt{15} \texttt{X25519}, \texttt{5} \texttt{prime256v1}) or TLS~1.2 (\texttt{9} domains). Notably, \texttt{stanford.edu} negotiated \textbf{TLS~1.2 static RSA (\texttt{AES128-GCM-SHA256}, no ECDHE/PFS)}, triggering a real-world \textbf{Grade~F (8/100)} classical finding.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../sim/figures/fig1_top100_domains_rfc10024_adoption.png}
+  \caption{Live OpenSSL~4.1.0 empirical audit of 100 global/SME domains on November~27, 2026: RFC~10024 \texttt{X25519MLKEM768} adoption by sector (Panel~A) and calibrated survival grade distribution (Panel~B).}
+  \label{fig:1}
+\end{figure}
+
+\subsection{Live Read-Only On-Chain Audit of 15 Iconic Public Wallets}
+We audited 15 public mainnet Bitcoin, Ethereum, and Solana addresses read-only via Mempool/Blockstream and public JSON-RPC endpoints (Figure~\ref{fig:2}):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Bitcoin (7 wallets):} Reused institutional cold wallets---Binance P2SH (\texttt{34xp4v...}, \textbf{248,597.59~BTC}) and Bitfinex P2WSH (\texttt{bc1qgd...}, \textbf{157,010.08~BTC})---score \textbf{Grade~D (26/100)} due to permanent on-chain public-key exposure, alongside Satoshi's Genesis Block-0 \texttt{P2PK} address (\texttt{1A1zP1...}, 57.72~BTC, \textbf{Grade~D, 28/100}). Crucially, a real funded unspent Taproot address (\texttt{bc1prg...}, 1.02~BTC, \texttt{spent\_txo\_count=0}) scores \textbf{Grade~D (36/100)} due to its exposed tweaked key $Q$, whereas unspent SegWit \texttt{P2WPKH} (\texttt{bc1qaz...}, 94,643.49~BTC) and unspent legacy \texttt{P2PKH} (\texttt{1FeexV...}, 79,957.27~BTC) earn \textbf{Grade~B (78/100)}.
+  \item \textbf{Ethereum (4 wallets):} \texttt{vitalik.eth} (\texttt{0xd8dA...}, 5.80~ETH) was detected live with 23-byte bytecode starting with \texttt{0xef0100}---an \textbf{EIP-7702 delegated EOA}~\cite{eip7702}---and properly graded \textbf{D (32/100)}, preventing the false Grade~A emitted by naive \texttt{code != 0x} scanners. The Ethereum Beacon Deposit Contract (93.98M~ETH) and Foundation Multisig (4,774.55~ETH) score \textbf{Grade~A (85/100)} as keyless contracts (subject to Theorem~3G authority audit), and an unspent $\mathrm{nonce}=0$ EOA scores \textbf{Grade~B (78/100)}.
+  \item \textbf{Solana (4 accounts):} Active on-curve \texttt{Ed25519} treasuries (9.30M~SOL and 66.08~SOL) score \textbf{Grade~D (34/100)}, whereas an off-curve PDA vault (34.60~SOL) and the executable SPL Token Program score \textbf{Grade~A (88/100)}.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../sim/figures/fig2_historical_wallets_onchain_audit.png}
+  \caption{Live read-only on-chain survival audit across 15 public Bitcoin, Ethereum, and Solana addresses (27 Nov 2026), highlighting reused BTC cold wallets, unspent \texttt{P2TR} vs \texttt{P2WPKH}, and live EIP-7702 detection on \texttt{vitalik.eth}.}
+  \label{fig:2}
+\end{figure}
+
+\subsection{Minimax vs.\ $L_p$ Dilution, Mosca HNDL, and UTXO Sweep Verification}
+Across \textbf{1,000 simulated $K=10$ enterprise stacks} ($\tau = 0.55$, 9 Grade-A RFC~10024 endpoints plus 1 Grade-F legacy endpoint), $L_1$, $L_2$, and $L_3$ compliance averages suffer a \textbf{100.0\% silent breach bypass rate}, whereas PQ-Audit Minimax ($L_\infty$) achieves \textbf{0.0\% bypass} (Figure~\ref{fig:3}). Figure~\ref{fig:4} maps the Mosca HNDL urgency contours against NIST~2030/2035 milestones alongside Theorem~4A's assumption-free Fr\'echet hybrid combiner envelope. Figure~\ref{fig:5} confirms Theorems~3B--3D across five UTXO sweep topologies (clean atomic \texttt{bc1q}/\texttt{bc1z} sweeps drop exposure $3 \to 1$, while Taproot \texttt{bc1p}, self-change, and partial sweeps fail at $\ge 3$) and quantifies the Gamma mempool confirmation tail ($m=1$: mean \textbf{10.02~min}, p99 \textbf{45.54~min} vs.\ $m=8$: mean \textbf{79.92~min}, p99 \textbf{159.57~min}). Figure~\ref{fig:6} summarizes PQ-Audit's 8/8 cryptographic assurance coverage relative to existing tools.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../sim/figures/fig3_minimax_vs_lp_dilution_blindness.png}
+  \caption{Verification of Theorem~2F: $L_1$, $L_2$, and $L_3$ enterprise dashboards miss 100.0\% of single-surface Grade-F breaches across 1,000 $K=10$ stacks ($\tau = 0.55$), whereas PQ-Audit Minimax $L_\infty$ blocks 100.0\%.}
+  \label{fig:3}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../sim/figures/fig4_mosca_hndl_and_hybrid_combiner.png}
+  \caption{Mosca HNDL urgency surface relative to NIST~IR~8547 2030/2035 milestones (Panel~A) and Theorem~4A/4B Fr\'echet hybrid combiner envelope vs.\ correlated-RNG tightness (Panel~B).}
+  \label{fig:4}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../sim/figures/fig5_utxo_migration_and_mempool_window.png}
+  \caption{Full-wallet UTXO migration verification across five topologies (Panel~A, Theorems~3B--3D) and cumulative Bitcoin mempool short-exposure window for $m=1\dots 8$ sequential sweep batches (Panel~B).}
+  \label{fig:5}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.94\linewidth]{../sim/figures/fig6_pqaudit_verification_frontier.png}
+  \caption{Eight-invariant cryptographic assurance frontier comparing PQ-Audit (8.0/8) against existing panic checkers, classical SSL auditors, single-chain explorers, and weighted-average PQC dashboards.}
+  \label{fig:6}
+\end{figure}
+
+\section{Conclusion and Open-Source Availability}
+PQ-Audit bridges formal verification and accessible real-world security: 100\% of its mathematical rigor (35 machine-checked Lean~4 theorems, field-general ECDSA low-$S$ algebra, exact RFC~8032 \texttt{Ed25519} curve checks, EIP-7702 detection, and RFC~10024 TLS~1.3 ML-KEM probing) runs silently beneath a single read-only search bar at \url{https://pq.wallstreetdebug.com} and MIT package \texttt{pqaudit} (\url{https://github.com/fabien-pierret/pq-audit}). All source code, Lean~4 proofs, raw JSON datasets, and figure scripts are publicly archived for full reproducibility.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
