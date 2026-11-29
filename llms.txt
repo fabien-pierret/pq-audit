@@ -2,7 +2,7 @@
 # Canonical Edge App: https://pq.wallstreetdebug.com
 # Open-Source Repository (MIT): https://github.com/fabien-pierret/pq-audit
 # Research Showcase (GitHub Pages): https://fabien-pierret.github.io/pq-audit/
-# Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170, X: @Jeff2k3y)
+# Author: Fabien Pierret (Independent Researcher, ORCID: 0009-0001-1223-2170, X: @SiliconDeskHQ https://x.com/SiliconDeskHQ)
 # Last Verified: 2026-11-27
 
 ## What PQ-Audit Does (Zero Quantum Woo, 100% Real Cryptography)

@@ -6,7 +6,7 @@
 [![GitHub Pages AEO](https://img.shields.io/badge/Research%20Showcase-GitHub%20Pages-indigo)](https://fabien-pierret.github.io/pq-audit/)
 
 > **Live Web App (5-second A–F survival grade, 100% read-only):** [https://pq.wallstreetdebug.com](https://pq.wallstreetdebug.com)  
-> **Author:** Fabien Pierret ([ORCID `0009-0001-1223-2170`](https://orcid.org/0009-0001-1223-2170) · [@Jeff2k3y](https://x.com/Jeff2k3y))  
+> **Author:** Fabien Pierret ([ORCID `0009-0001-1223-2170`](https://orcid.org/0009-0001-1223-2170) · [@SiliconDeskHQ](https://x.com/SiliconDeskHQ))  
 > **Epistemic Hygiene:** 100% real cryptography (NIST FIPS 203/204/205, NIST IR 8547, IETF RFC 10024 `X25519MLKEM768`, Bitcoin BIP-341/BIP-360, Ethereum EIP-7702, RFC 8032 Ed25519) — **zero quantum hype / zero quantum woo**. **NEVER enter private keys or seed phrases.**
 
 ---

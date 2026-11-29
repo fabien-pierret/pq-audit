@@ -26,13 +26,14 @@ export function renderPQAuditHtml(cfg: TemplateConfig): string {
     "@type": "SoftwareApplication",
     name: "PQ-Audit — Post-Quantum & Cryptanalysis Survival Scanner",
     url: "https://pq.wallstreetdebug.com",
+    codeRepository: cfg.GITHUB_REPO_URL,
     applicationCategory: "SecurityApplication",
     operatingSystem: "Web, macOS, Linux, Windows",
     license: "https://opensource.org/licenses/MIT",
     author: {
       "@type": "Person",
       name: "Fabien Pierret",
-      sameAs: [cfg.ORCID_URL, "https://github.com/fabien-pierret", "https://x.com/Jeff2k3y"],
+      sameAs: [cfg.ORCID_URL, "https://github.com/fabien-pierret", "https://x.com/SiliconDeskHQ", cfg.HUB_URL],
     },
     offers: [
       { "@type": "Offer", name: "Free Public Scanner", price: "0", priceCurrency: "USD" },
@@ -46,14 +47,23 @@ export function renderPQAuditHtml(cfg: TemplateConfig): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PQ-Audit — Post-Quantum & Cryptanalysis Survival Scanner (BTC / ETH / SOL / TLS)</title>
+  <title>PQ-Audit — Post-Quantum &amp; Cryptanalysis Survival Scanner (BTC / ETH / SOL / TLS)</title>
   <meta name="description" content="Paste any public Bitcoin, Ethereum, or Solana address OR website URL (never private keys). Get a calibrated A-to-F post-quantum survival grade in 5 seconds, plain-English migration plan, and SME compliance PDF. Backed by 35 machine-checked Lean 4 theorems." />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href="https://pq.wallstreetdebug.com/" />
-  <meta property="og:title" content="PQ-Audit — Quantum & Cryptanalysis Survival Scanner" />
-  <meta property="og:description" content="100% read-only A-to-F survival grade for BTC/ETH/SOL wallets & HTTPS domains (RFC 10024 ML-KEM, EIP-7702, BIP-360). Zero hype, 35 Lean 4 theorems." />
+  <link rel="alternate" type="text/plain" title="LLMs AEO Context" href="/llms.txt" />
+  <meta property="og:title" content="PQ-Audit — Quantum &amp; Cryptanalysis Survival Scanner" />
+  <meta property="og:description" content="100% read-only A-to-F survival grade for BTC/ETH/SOL wallets &amp; HTTPS domains (RFC 10024 ML-KEM, EIP-7702, BIP-360). Zero hype, 35 Lean 4 theorems." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pq.wallstreetdebug.com/" />
+  <meta property="og:image" content="https://pq.wallstreetdebug.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@SiliconDeskHQ" />
+  <meta name="twitter:title" content="PQ-Audit — Post-Quantum &amp; Cryptanalysis Survival Scanner" />
+  <meta name="twitter:description" content="100% read-only A-to-F survival grade for BTC, ETH, SOL wallets &amp; HTTPS sites (RFC 10024 ML-KEM, EIP-7702, 35 Lean 4 theorems)." />
+  <meta name="twitter:image" content="https://pq.wallstreetdebug.com/og-image.png" />
   <script type="application/ld+json">${jsonLd}</script>
   <style>
     :root {
@@ -444,7 +454,7 @@ export function renderPQAuditHtml(cfg: TemplateConfig): string {
     </div>
 
     <footer>
-      <div>PQ-Audit v${cfg.APP_VERSION} · Built by <a href="${cfg.ORCID_URL}" target="_blank" rel="noopener">Fabien Pierret</a> (ORCID 0009-0001-1223-2170) · MIT Open Source</div>
+      <div>PQ-Audit v${cfg.APP_VERSION} · Built by <a href="${cfg.ORCID_URL}" target="_blank" rel="noopener">Fabien Pierret</a> (ORCID 0009-0001-1223-2170) · <a href="${cfg.HUB_URL}" target="_blank" rel="noopener">WallStreetDebug Hub</a> · <a href="${cfg.GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub (MIT)</a> · <a href="https://x.com/SiliconDeskHQ" target="_blank" rel="noopener">@SiliconDeskHQ</a></div>
       <div>100% Read-Only · Never Enter Private Keys · <a href="/api/health">API Health</a> · <a href="/llms.txt">llms.txt</a></div>
     </footer>
   </div>

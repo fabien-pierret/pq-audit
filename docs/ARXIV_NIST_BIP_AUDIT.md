@@ -1,7 +1,7 @@
 # Live Standards, arXiv, NIST, IETF & BIP Prior-Art Audit (27 November 2026)
 
 > **Project:** PQ-Audit (*Post-Quantum & Cryptanalysis Survival Scanner*)  
-> **Author:** Fabien Pierret (`ORCID: 0009-0001-1223-2170`, `@Jeff2k3y`)  
+> **Author:** Fabien Pierret (`ORCID: 0009-0001-1223-2170`, `@SiliconDeskHQ`)  
 > **Audit Date:** 27 November 2026  
 > **Epistemic Hygiene Standard:** WallStreetDebug v2 — 100% verified real-world cryptography, zero panic-driven hype (*zero quantum woo*), strict separation between (1) immediate classical vulnerabilities, (2) passive long-exposure / Harvest-Now-Decrypt-Later (HNDL) risks, and (3) transient short-exposure mempool risks.
 
